@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>All Notes</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.note{
+background:white;
+margin:20px auto;
+width:400px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+a{
+margin:5px;
+text-decoration:none;
+}
+
+.btn{
+padding:6px 12px;
+border-radius:5px;
+color:white;
+}
+
+.view{background:#007bff;}
+.edit{background:#ffc107;}
+.delete{background:#dc3545;}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📒 All Notes</h1>
+
+<a href="/">➕ Add New Note</a>
+
+<% files.forEach(function(file){ %>
+
+<div class="note">
+
+<h3><%= file.replace('.txt','') %></h3>
+
+<a class="btn view" href="/note/<%= file %>">View</a>
+
+<a class="btn edit" href="/edit/<%= file %>">Edit</a>
+
+<a class="btn delete" href="/delete/<%= file %>">Delete</a>
+
+</div>
+
+<% }) %>
+
+</body>
+</html>

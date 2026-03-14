@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Note</title>
+</head>
+<body>
+
+<h1>Edit Note</h1>
+
+<form action="/update/<%= title %>" method="POST">
+
+  <label>Title</label>
+  <br><br>
+  <input type="text" value="<%= title.replace('.txt','') %>" >
+
+  <br><br>
+
+  <label>Content</label>
+  <br><br>
+
+  <textarea name="content" rows="10" cols="40"><%= content %></textarea>
+
+  <br><br>
+
+  <button type="submit">Update Note</button>
+
+</form>
+
+<br>
+
+<a href="/notes">Back to Notes</a>
+
+</body>
+</html>
